@@ -76,13 +76,14 @@ window.__ModuleLoader__.load({
      * --dsh-chat-content-width-resolved, so overriding that one length keeps
      * all of them consistent.
      *
-     * DSH's transcript gutter is composer clearance + 16px. Raising the
-     * clearance from 16px to 48px gives the transcript its 64px side gutters
-     * while the composer keeps its native 16px outward overhang (48px from
-     * the edges). With the session panel pinned, C = viewport - 412px leaves
-     * exactly the 64px gutter + 348px the panel asks for (40px clear + 300px
-     * panel + 8px edge). That value also keeps DSH's dock probe satisfied, so
-     * the panel stays docked and the transcript grows/shrinks beside it.
+     * DSH's transcript side gutter is composer clearance + 16px. Keeping the
+     * clearance at 48px gives the transcript its 64px gutters. The composer is
+     * narrowed separately: its card uses the same 64px side inset as the
+     * transcript column, so the input box no longer overhangs the content above.
+     * With the session panel pinned, C = viewport - 412px leaves exactly the
+     * 64px gutter + 348px the panel asks for (40px clear + 300px panel + 8px
+     * edge). That value also keeps DSH's dock probe satisfied, so the panel
+     * stays docked and the transcript/composer grow/shrink beside it.
      * Below 1072px the extra term makes C huge: the transcript fills the full
      * width and the built-in probe drops the panel to its narrow-window
      * behaviour instead of letting it squeeze the conversation to nothing.
@@ -100,6 +101,9 @@ window.__ModuleLoader__.load({
     // The viewport custom property is rounded to whole pixels; the hero seat
     // can end on a half pixel, so account for that when filling its width.
     var FLUID_VIEWPORT_ROUNDING = 0.5
+    // Composer card width when no docked panel shrinks the column: the same
+    // 64px side inset as the transcript column above it.
+    var FLUID_COMPOSER_FULL_WIDTH = 'calc(var(--dsh-conversation-viewport-width) - ' + (FLUID_TRANSCRIPT_GUTTER * 2 + FLUID_VIEWPORT_ROUNDING) + 'px)'
     var FLUID_PANEL_RESERVE = 348
     var FLUID_DOCK_DEDUCTION = FLUID_COMPOSER_CLEARANCE + 16 + FLUID_PANEL_RESERVE
     var FLUID_MIN_COLUMN = 660
@@ -107,13 +111,11 @@ window.__ModuleLoader__.load({
     var FLUID_WIDTH_CSS = [
       '[data-conversation-content][data-conversation-variant="main"] {',
       '  --dsh-composer-side-clearance: ' + FLUID_COMPOSER_CLEARANCE + 'px !important;',
-      '}',
-      '[data-conversation-content][data-conversation-variant="main"][data-content-phase="hero"] {',
-      '  --dsh-panel-fold-hero-composer-width: calc(var(--dsh-conversation-viewport-width) - ' + (FLUID_COMPOSER_CLEARANCE * 2 + FLUID_VIEWPORT_ROUNDING) + 'px);',
+      '  --dsh-panel-fold-composer-width: ' + FLUID_COMPOSER_FULL_WIDTH + ';',
       '}',
       '[data-conversation-content][data-conversation-variant="main"][data-content-phase="hero"] [data-dsh-claude-part~="composer-hero"] [data-dsh-claude-holds~="composer-card"][data-dsh-claude-part="host-root"] {',
       '  align-self: center !important;',
-      '  width: var(--dsh-panel-fold-hero-composer-width) !important;',
+      '  width: var(--dsh-panel-fold-composer-width) !important;',
       '  max-width: none !important;',
       '}',
       '[data-conversation-content][data-conversation-variant="main"][data-content-phase="hero"] [data-dsh-claude-part~="composer-hero"] [data-dsh-claude-holds~="composer-card"][data-dsh-claude-part="host-root"] [data-composer-card] {',
@@ -122,12 +124,17 @@ window.__ModuleLoader__.load({
       '}',
       '[data-conversation-content][data-conversation-variant="main"][data-content-phase="active"] {',
       '  --dsh-chat-content-width-resolved: 100000px !important;',
+      '  --dsh-panel-fold-composer-width: min(var(--dsh-chat-content-width-resolved), ' + FLUID_COMPOSER_FULL_WIDTH + ');',
       '}',
       '[data-conversation-content][data-conversation-variant="main"][data-content-phase="active"][data-session-panel-reserve] {',
       '  --dsh-chat-content-width-resolved: calc(',
       '    var(--dsh-conversation-viewport-width) - ' + FLUID_DOCK_DEDUCTION + 'px',
       '    + max(0px, ' + FLUID_DOCK_MIN_VIEWPORT + 'px - var(--dsh-conversation-viewport-width)) * 100000',
       '  ) !important;',
+      '}',
+      '[data-conversation-content][data-conversation-variant="main"][data-content-phase="active"] [data-composer-card] {',
+      '  width: var(--dsh-panel-fold-composer-width) !important;',
+      '  max-width: 100% !important;',
       '}',
       '[data-conversation-content][data-conversation-variant="main"] [data-width-handle] {',
       '  display: none !important;',
