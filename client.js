@@ -91,10 +91,14 @@ window.__ModuleLoader__.load({
      * The new-session hero uses the same composer but keeps it inside
      * dsh-claude-style's 720px-capped stack. Widening that stack would move the
      * greeting and overview panel too, so only the composer host root is
-     * widened on the hero phase and its card cap is lifted. The hero phase has
-     * its own resolved content width (832px) and the composer DOM resets the
-     * conversation viewport variable, so the full-width length is computed on
-     * the conversation root and inherited as a private custom property.
+     * widened on the hero phase and its card cap is lifted. The hero workspace
+     * row (workspace and mode selectors) is widened to exactly the same
+     * composer width and centered on the same axis, so its first control
+     * aligns with the input's left edge instead of the 720px stack's indented
+     * edge. The hero phase has its own resolved content width (832px) and the
+     * composer DOM resets the conversation viewport variable, so the
+     * full-width length is computed on the conversation root and inherited as
+     * a private custom property.
      */
     var FLUID_TRANSCRIPT_GUTTER = 64
     var FLUID_COMPOSER_CLEARANCE = FLUID_TRANSCRIPT_GUTTER - 16
@@ -121,6 +125,13 @@ window.__ModuleLoader__.load({
       '[data-conversation-content][data-conversation-variant="main"][data-content-phase="hero"] [data-dsh-claude-part~="composer-hero"] [data-dsh-claude-holds~="composer-card"][data-dsh-claude-part="host-root"] [data-composer-card] {',
       '  width: 100% !important;',
       '  max-width: 100% !important;',
+      '}',
+      '[data-conversation-content][data-conversation-variant="main"][data-content-phase="hero"] [data-dsh-claude-part~="composer-hero"] > [data-dsh-claude-part~="hero-workspace-row"] {',
+      '  align-self: center !important;',
+      '  width: var(--dsh-panel-fold-composer-width) !important;',
+      '  max-width: none !important;',
+      '  padding-left: 0 !important;',
+      '  padding-right: 0 !important;',
       '}',
       '[data-conversation-content][data-conversation-variant="main"][data-content-phase="active"] {',
       '  --dsh-chat-content-width-resolved: 100000px !important;',
