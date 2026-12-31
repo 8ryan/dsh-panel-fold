@@ -86,9 +86,20 @@ window.__ModuleLoader__.load({
      * Below 1072px the extra term makes C huge: the transcript fills the full
      * width and the built-in probe drops the panel to its narrow-window
      * behaviour instead of letting it squeeze the conversation to nothing.
+     *
+     * The new-session hero uses the same composer but keeps it inside
+     * dsh-claude-style's 720px-capped stack. Widening that stack would move the
+     * greeting and overview panel too, so only the composer host root is
+     * widened on the hero phase and its card cap is lifted. The hero phase has
+     * its own resolved content width (832px) and the composer DOM resets the
+     * conversation viewport variable, so the full-width length is computed on
+     * the conversation root and inherited as a private custom property.
      */
     var FLUID_TRANSCRIPT_GUTTER = 64
     var FLUID_COMPOSER_CLEARANCE = FLUID_TRANSCRIPT_GUTTER - 16
+    // The viewport custom property is rounded to whole pixels; the hero seat
+    // can end on a half pixel, so account for that when filling its width.
+    var FLUID_VIEWPORT_ROUNDING = 0.5
     var FLUID_PANEL_RESERVE = 348
     var FLUID_DOCK_DEDUCTION = FLUID_COMPOSER_CLEARANCE + 16 + FLUID_PANEL_RESERVE
     var FLUID_MIN_COLUMN = 660
@@ -96,6 +107,18 @@ window.__ModuleLoader__.load({
     var FLUID_WIDTH_CSS = [
       '[data-conversation-content][data-conversation-variant="main"] {',
       '  --dsh-composer-side-clearance: ' + FLUID_COMPOSER_CLEARANCE + 'px !important;',
+      '}',
+      '[data-conversation-content][data-conversation-variant="main"][data-content-phase="hero"] {',
+      '  --dsh-panel-fold-hero-composer-width: calc(var(--dsh-conversation-viewport-width) - ' + (FLUID_COMPOSER_CLEARANCE * 2 + FLUID_VIEWPORT_ROUNDING) + 'px);',
+      '}',
+      '[data-conversation-content][data-conversation-variant="main"][data-content-phase="hero"] [data-dsh-claude-part~="composer-hero"] [data-dsh-claude-holds~="composer-card"][data-dsh-claude-part="host-root"] {',
+      '  align-self: center !important;',
+      '  width: var(--dsh-panel-fold-hero-composer-width) !important;',
+      '  max-width: none !important;',
+      '}',
+      '[data-conversation-content][data-conversation-variant="main"][data-content-phase="hero"] [data-dsh-claude-part~="composer-hero"] [data-dsh-claude-holds~="composer-card"][data-dsh-claude-part="host-root"] [data-composer-card] {',
+      '  width: 100% !important;',
+      '  max-width: 100% !important;',
       '}',
       '[data-conversation-content][data-conversation-variant="main"][data-content-phase="active"] {',
       '  --dsh-chat-content-width-resolved: 100000px !important;',
