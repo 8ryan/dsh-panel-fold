@@ -112,6 +112,11 @@ window.__ModuleLoader__.load({
     var FLUID_DOCK_DEDUCTION = FLUID_COMPOSER_CLEARANCE + 16 + FLUID_PANEL_RESERVE
     var FLUID_MIN_COLUMN = 660
     var FLUID_DOCK_MIN_VIEWPORT = FLUID_DOCK_DEDUCTION + FLUID_MIN_COLUMN
+    // The dsh-claude-style mascot is pinned to the composer's right edge and
+    // overlaps the right-aligned change/context readouts. Nudge the whole
+    // mascot root (sprite, hit area and speech bubble) left without touching
+    // its animation transforms or the composer geometry.
+    var MASCOT_LEFT_SHIFT_PX = 20
     var FLUID_WIDTH_CSS = [
       '[data-conversation-content][data-conversation-variant="main"] {',
       '  --dsh-composer-side-clearance: ' + FLUID_COMPOSER_CLEARANCE + 'px !important;',
@@ -149,6 +154,12 @@ window.__ModuleLoader__.load({
       '}',
       '[data-conversation-content][data-conversation-variant="main"] [data-width-handle] {',
       '  display: none !important;',
+      '}',
+      'body[data-dsh-claude-style] .dsh-claude-crab,',
+      'body[data-dsh-claude-style] .dsh-claude-deepy,',
+      'body[data-dsh-claude-style] .dsh-claude-whalegirl,',
+      'body[data-dsh-claude-style] .dsh-claude-pack {',
+      '  transform: translateX(-' + MASCOT_LEFT_SHIFT_PX + 'px) !important;',
       '}',
     ].join('\n')
 

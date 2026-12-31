@@ -1,6 +1,6 @@
 {
   "name": "dsh-panel-fold",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "把左侧栏「全局面板」那一块（含官方固定的「插件」入口）默认折叠进「更多」并持久化，「插件」也可固定/取消固定；同时让对话区随窗口自适应铺满，左侧保持固定留白。",
   "type": "module",
   "main": "index.js",
