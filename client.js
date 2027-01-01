@@ -117,6 +117,12 @@ window.__ModuleLoader__.load({
     // mascot root (sprite, hit area and speech bubble) left without touching
     // its animation transforms or the composer geometry.
     var MASCOT_LEFT_SHIFT_PX = 20
+    // DSH's composer input starts at one 24px line and grows with its content.
+    // Reserve two lines before typing so the empty composer has a taller,
+    // steadier target; the native auto-grow still takes over beyond two lines.
+    var COMPOSER_DEFAULT_LINES = 2
+    var COMPOSER_LINE_HEIGHT_PX = 24
+    var COMPOSER_MIN_INPUT_HEIGHT_PX = COMPOSER_DEFAULT_LINES * COMPOSER_LINE_HEIGHT_PX
     var FLUID_WIDTH_CSS = [
       '[data-conversation-content][data-conversation-variant="main"] {',
       '  --dsh-composer-side-clearance: ' + FLUID_COMPOSER_CLEARANCE + 'px !important;',
@@ -160,6 +166,9 @@ window.__ModuleLoader__.load({
       'body[data-dsh-claude-style] .dsh-claude-whalegirl,',
       'body[data-dsh-claude-style] .dsh-claude-pack {',
       '  transform: translateX(-' + MASCOT_LEFT_SHIFT_PX + 'px) !important;',
+      '}',
+      '[data-composer-card] [data-composer-input] {',
+      '  min-height: ' + COMPOSER_MIN_INPUT_HEIGHT_PX + 'px !important;',
       '}',
     ].join('\n')
 
